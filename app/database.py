@@ -84,3 +84,12 @@ def create_document(
             (cur.lastrowid,),
         ).fetchone()
         return dict(row)
+
+
+def get_category_stats(db_path: str = DEFAULT_DB_PATH) -> dict:
+    with get_conn(db_path) as conn:
+        rows = conn.execute(
+            "SELECT category, COUNT(*) AS cnt FROM guide_documents GROUP BY category ORDER BY cnt DESC"
+        ).fetchall()
+        categories = {r["category"]: r["cnt"] for r in rows}
+        return {"total_documents": sum(categories.values()), "categories": categories}

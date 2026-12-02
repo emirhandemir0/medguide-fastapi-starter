@@ -71,3 +71,25 @@ def test_invalid_payload_rejected(tmp_path: Path):
     with make_client(tmp_path) as client:
         res = client.post("/api/v1/triage/check", json={"complaint": "ab", "duration_days": -1})
         assert res.status_code == 422
+
+
+def test_stroke_and_fainting_red_flags(tmp_path: Path):
+    with make_client(tmp_path) as client:
+        res = client.post(
+            "/api/v1/triage/check",
+            json={"complaint": "Ani konuşma bozukluğu ve bayılma oldu", "duration_days": 0},
+        )
+        assert res.status_code == 200
+        body = res.json()
+        assert body["is_emergency"] is True
+        assert "inme_belirtisi" in body["matched_rules"]
+        assert "bilinc_kaybi" in body["matched_rules"]
+
+
+def test_stats_endpoint_counts_categories(tmp_path: Path):
+    with make_client(tmp_path) as client:
+        res = client.get("/api/v1/stats")
+        assert res.status_code == 200
+        body = res.json()
+        assert body["total_documents"] >= 3
+        assert "Hareket" in body["categories"]

@@ -63,3 +63,8 @@ def search_docs(
     docs = database.list_documents()
     hits = tfidf_search(q, docs, limit=limit)
     return SearchResponse(query=q, hits=hits)
+
+
+@app.get("/api/v1/stats")
+def get_stats() -> dict:
+    return database.get_category_stats()
