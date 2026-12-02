@@ -1,5 +1,7 @@
 # MedGuide FastAPI Starter — Kural Tabanlı Tarama & Kaynak Atıflı Rehber Arama API
 
+[![CI](https://github.com/emirhandemir0/medguide-fastapi-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/emirhandemir0/medguide-fastapi-starter/actions/workflows/ci.yml)
+
 **Python FastAPI + Pydantic v2 + SQLite + TF-IDF** ile geliştirilmiş; deterministik acil durum taraması ve kaynak atıflı doküman arama mimarisini gösteren modüler başlangıç API'si.
 
 > **Önemli Not / Yasal Uyarı:** Bu depo yalnızca yazılım mimarisi ve eğitim amaçlı bir şablondur. **Tıbbi teşhis, tedavi veya ilaç tavsiyesi vermez.** Acil bir durumda daima 112'yi arayın veya bir sağlık kuruluşuna başvurun.
